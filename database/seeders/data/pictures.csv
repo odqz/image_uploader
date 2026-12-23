@@ -1,0 +1,4 @@
+pic_id,user_id,pic_name,pic_path,pic_status,pic_create_date
+1,1,Miyamoto Musashi,vagabond/musashi.jpg,active,2000-01-01
+2,2,Sasaki Kojiro,vagabond/kojiro.jpg,inactive,2000-01-01
+3,1,Honiden Matahachi,vagabond/matahachi.jpg,active,2000-01-10
