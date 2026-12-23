@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Picture;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PictureController extends Controller
 {
@@ -12,7 +13,7 @@ class PictureController extends Controller
      */
     public function index()
     {
-        //
+        return view('pictures.index', ['pictures' => Picture::all()]);
     }
 
     /**
@@ -20,7 +21,7 @@ class PictureController extends Controller
      */
     public function create()
     {
-        //
+        return view('pictures.create');
     }
 
     /**
@@ -28,7 +29,17 @@ class PictureController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $pic_path = $request->file('pic_image')->store('vagabond', 'public');
+
+        $picture = Picture::create([
+            'pic_name' => $request->pic_name,
+            'user_id' => fake()->numberBetween(1, 2),
+            'pic_path' => $pic_path,
+            'pic_status' => $request->pic_status,
+            'pic_create_date' => date('Y-m-d'),
+        ]);
+
+        return redirect()->route('pictures.index');
     }
 
     /**
@@ -60,6 +71,7 @@ class PictureController extends Controller
      */
     public function destroy(Picture $picture)
     {
-        //
+        $picture->delete();
+        return redirect()->to('pictures.index');
     }
 }
