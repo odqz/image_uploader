@@ -55,7 +55,7 @@ class PictureController extends Controller
      */
     public function edit(Picture $picture)
     {
-        //
+        return view('pictures.edit', ['picture' => $picture]);
     }
 
     /**
@@ -63,7 +63,7 @@ class PictureController extends Controller
      */
     public function update(Request $request, Picture $picture)
     {
-        //
+        dd($request->file('pic_image'));
     }
 
     /**
