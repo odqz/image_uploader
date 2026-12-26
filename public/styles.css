@@ -1,0 +1,41 @@
+/* General all site styles */
+* {
+    box-sizing: border-box;
+    font-weight: normal;
+}
+
+h1, h2, h3 {font-weight: bold;}
+h1 {font-size: 24px;}
+h2 {font-size: 20px;}
+
+nav {
+    display: flex;
+    gap: 16px;
+    padding: 8px;
+    background-color: skyblue;
+}
+
+main {
+    padding: 32px;
+}
+
+/* Site specific styles */
+main {
+    display: flex;
+    gap: 64px;
+    flex-wrap: wrap;
+}
+
+.pic {
+    width: 250px;
+    padding: 8px;
+    border: 1px solid skyblue;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.pic > img {
+    width: 75%;
+}
+

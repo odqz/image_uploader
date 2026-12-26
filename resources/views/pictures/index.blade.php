@@ -1,8 +1,8 @@
 <x-layout>
     @foreach($pictures as $pic)
         <div class="pic">
-            <h2>{{ $pic->pic_name }}</h2>
             <img src="{{ asset('storage/' . $pic->pic_path) }}" alt="">
+            <a href="{{ route('pictures.edit', ['picture' => $pic]) }}">{{ $pic->pic_name }}</a>
         </div>
     @endforeach
 </x-layout>
