@@ -63,7 +63,18 @@ class PictureController extends Controller
      */
     public function update(Request $request, Picture $picture)
     {
-        dd($request->file('pic_image'));
+        Storage::disk('public')->delete($picture->pic_path);
+        
+        $pic_path = $request->file('pic_image')->store('vagabond', 'public');
+
+        $picture->update([
+            'pic_name' => $request->pic_name,
+            'user_id' => fake()->numberBetween(1, 2),
+            'pic_path' => $pic_path,
+            'pic_status' => $request->pic_status
+        ]);
+
+        return redirect()->route('pictures.index');
     }
 
     /**
@@ -71,7 +82,10 @@ class PictureController extends Controller
      */
     public function destroy(Picture $picture)
     {
+        Storage::disk('public')->delete($picture->pic_path);
+
         $picture->delete();
-        return redirect()->to('pictures.index');
+
+        return redirect()->route('pictures.index');
     }
 }

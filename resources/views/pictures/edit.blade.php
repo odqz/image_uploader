@@ -17,7 +17,7 @@
                 <select name="pic_status" id="pic_status">
                     @if($picture->pic_status == 'active')
                         <option value="active" selected>Active</option>
-                        <option value="inactive">Inactive</option
+                        <option value="inactive">Inactive</option>
                     @else
                         <option value="active">Active</option>
                         <option value="inactive" selected>Inactive</option>
@@ -27,6 +27,12 @@
             <div class="action">
                 <button type="submit">Edit Character</button>
             </div>
+        </form>
+
+        <form action="{{ route('pictures.destroy', ['picture' => $picture]) }}" method="post">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Delete Character</button>
         </form>
     </div>
 </x-layout>
