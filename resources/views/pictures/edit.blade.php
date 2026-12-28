@@ -10,12 +10,12 @@
             </div>
             <div class="field">
                 <label for="pic_image">Image</label>
-                <input type="file" name="pic_image" required>
+                <input type="file" name="pic_image">
             </div>
             <div class="field">
                 <label for="pic_status">Status</label>
                 <select name="pic_status" id="pic_status">
-                    @if($picture->pic_status == 'active')
+                    @if($picture->pic_status->label() == 'Active')
                         <option value="active" selected>Active</option>
                         <option value="inactive">Inactive</option>
                     @else

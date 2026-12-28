@@ -63,14 +63,19 @@ class PictureController extends Controller
      */
     public function update(Request $request, Picture $picture)
     {
-        Storage::disk('public')->delete($picture->pic_path);
+        if ($request->file('pic_image')) {
+            Storage::disk('public')->delete($picture->pic_path);
         
-        $pic_path = $request->file('pic_image')->store('vagabond', 'public');
+            $pic_path = $request->file('pic_image')->store('vagabond', 'public');
+
+            $picture->update([
+                'pic_path' => $pic_path,
+            ]);
+        }
 
         $picture->update([
             'pic_name' => $request->pic_name,
             'user_id' => fake()->numberBetween(1, 2),
-            'pic_path' => $pic_path,
             'pic_status' => $request->pic_status
         ]);
 
